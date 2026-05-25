@@ -6,7 +6,7 @@ console.log('私のニックネームは'+ nickname + 'です。年齢は' + age
 
 // Q2
 let languages =['JavaScript', 'PHP', 'Ruby', 'Python', 'Go'];
-console.log('私の好きな言語は' + languages[0] + 'です。次は' + languages[3] + 'を勉強してみたいです。')
+console.log(`私の好きな言語は${languages[0]}です。次は${languages[3]}を勉強してみたいです。`)
 
 
 // Q3
@@ -37,17 +37,24 @@ let playerList = [
     favorites: ['Football', 'Smash Bros.'],
   },
 ]
-console.log(playerList[1]. favorites[1])
-console.log((playerList[0]. age + playerList[1]. age + playerList[2]. age)/3)
+console.log(playerList[1].favorites[1])
+
+let totalAge = 0;
+playerList.forEach(player => {
+  totalAge += player.age;
+});
+let averageAge = totalAge/playerList.length
+console.log(averageAge)
+
+
 
 // Q6
-function sayHello()
-{
+function sayHello() {
   console.log('Hello');
 }
 sayHello();
 
-let sayWorld = function(){
+let sayWorld = function() {
   return 'World';
 }
 console.log(sayWorld());
@@ -57,59 +64,57 @@ console.log(sayWorld());
 let user = {
   name: 'John',
   age: 26,
-  bloodType: 'A',
-  favorite: 'card',
+  bloodType:'A',
+  favorite:'card',
 };
 user. birthday = '2000-09-27'
-user.sayHello = function()
-{
+user.sayHello = function() {
   return 'Hello！';
 }
 console.log(user);
 console.log(user.sayHello());
 
 
+
 // Q8
-function add(x,y)
-{
-  let calc = x + y;
-  console.log(calc);
+let calc = {};
+calc.add = function(x,y) {
+  console.log(x + y);
+};
+
+
+calc.subtract= function(x,y) {
+  console.log(x - y);
+};
+
+
+calc.multiply = function (x,y) {
+  console.log(x * y);
 }
-add(3,4);
 
 
-function subtract(x,y)
-{
-  let calc = x - y;
-  console.log(calc);
+calc.divide = function (x,y) {
+  console.log(x / y);
 }
-subtract(20,10);
 
-
-function multiply(x,y)
-{
-  let calc = x * y;
-  console.log(calc);
-}
-multiply(7,7);
-
-
-function divide(x,y)
-{
-  let calc = x / y;
-  console.log(calc);
-}
-divide(30,6);
+calc.add(3,4);
+calc.subtract(20,10);
+calc.multiply(7,7);
+calc.divide(5,1);
 
 
 // Q9
 function remainder(x,y)
 {
   let calc = x % y;
-  return x + 'を' + y + 'で割った余りは' + calc + 'です。'
-
+  return calc;
 }
-console.log(remainder(5,3));
+let x = 5;
+let y = 3;
+
+let result = remainder(x, y);
+console.log(x + 'を' + y + 'で割った余りは' + result + 'です。');
+
 
 // Q10
 // ある関数の中で定義した変数というのは、その関数の中だけで有効なスコープを持ちます。
@@ -131,8 +136,7 @@ setTimeout(() => {
 
 // Q3
  let num = -2;
- if(num > 0)
- {
+ if(num > 0) {
   console.log('num is greater than 0');
  }else if(num < 0) {
   console.log('num is less than 0');
@@ -143,7 +147,7 @@ setTimeout(() => {
 
 //  Q4
 let numbers = [];
- for(let number = 0; number <= 99; number++){
+ for(let number = 0; number <= 99; number++) {
   numbers.push(number);
  }
  console.log(numbers);
