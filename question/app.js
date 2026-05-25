@@ -67,7 +67,7 @@ let user = {
   bloodType:'A',
   favorite:'card',
 };
-user. birthday = '2000-09-27'
+user.birthday = '2000-09-27'
 user.sayHello = function() {
   return 'Hello！';
 }
